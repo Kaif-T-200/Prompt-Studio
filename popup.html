@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { font: 13px system-ui, sans-serif; width: 300px; padding: 12px; box-sizing: border-box; }
+    h3 { margin: 0 0 8px; }
+    label { display: block; margin: 8px 0 4px; font-weight: 600; }
+    input, select { width: 100%; box-sizing: border-box; padding: 6px; }
+    #baseUrlRow { display: none; }
+    button.save { margin-top: 12px; width: 100%; padding: 8px; background: #6366f1; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    #status { margin-top: 8px; min-height: 16px; }
+    .hint { color: #6b7280; font-size: 11px; margin-top: 2px; }
+  </style>
+</head>
+<body>
+  <h3>Prompt Improver</h3>
+
+  <label for="provider">Provider</label>
+  <select id="provider">
+    <option value="openrouter">OpenRouter</option>
+    <option value="openai">OpenAI</option>
+    <option value="anthropic">Anthropic</option>
+    <option value="gemini">Google Gemini</option>
+    <option value="ollama">Ollama (local)</option>
+  </select>
+
+  <label for="key">API key</label>
+  <input id="key" type="password" placeholder="sk-or-..." autocomplete="off" />
+
+  <label for="model">Model</label>
+  <select id="model"></select>
+
+  <div id="baseUrlRow">
+    <label for="baseUrl">Base URL (local)</label>
+    <input id="baseUrl" type="text" placeholder="http://127.0.0.1:11434/api/chat" />
+  </div>
+
+  <label for="style">Rewrite style</label>
+  <select id="style">
+    <option value="balanced">Balanced</option>
+    <option value="shorter">Shorter</option>
+    <option value="longer">Longer</option>
+    <option value="moreCreative">More Creative</option>
+    <option value="morePrecise">More Precise</option>
+  </select>
+
+  <label for="mode">Rewrite mode</label>
+  <select id="mode">
+    <option value="replace">Replace input</option>
+    <option value="preview">Show preview (soon)</option>
+    <option value="clipboard">Copy to clipboard (soon)</option>
+  </select>
+  <div class="hint">Only "Replace input" is active in v1.</div>
+
+  <button id="save" class="save">Save</button>
+  <div id="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

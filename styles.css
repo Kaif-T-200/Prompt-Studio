@@ -1,0 +1,34 @@
+/* Prompt Improver — button + toast presentation. Extension origin only. */
+
+.pi-btn {
+  margin: 0 6px;
+  padding: 4px 10px;
+  font-size: 13px;
+  line-height: 1;
+  border: 1px solid #6366f1;
+  border-radius: 6px;
+  background: #6366f1;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+}
+.pi-btn:hover { background: #4f46e5; }
+.pi-btn:disabled { opacity: 0.6; cursor: default; }
+
+.pi-toast {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111827;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font: 13px/1.4 system-ui, sans-serif;
+  z-index: 2147483647;
+  display: none;
+  max-width: 80vw;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.pi-toast.pi-error { background: #b91c1c; }
+.pi-toast.pi-info { background: #111827; }

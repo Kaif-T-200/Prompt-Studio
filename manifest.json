@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Prompt Improver",
+  "version": "1.0.0",
+  "description": "AI prompt improvement injected into major AI chat sites. Your key stays local.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "https://openrouter.ai/*",
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://claude.ai/*",
+        "https://gemini.google.com/*",
+        "https://www.perplexity.ai/*",
+        "https://grok.com/*",
+        "https://copilot.microsoft.com/*",
+        "https://copilot.cloud.microsoft/*",
+        "https://poe.com/*",
+        "https://chat.deepseek.com/*",
+        "https://www.bing.com/*",
+        "https://chat.mistral.ai/*",
+        "https://lechat.mistral.ai/*",
+        "https://chat.qwen.ai/*",
+        "https://kimi.moonshot.cn/*",
+        "https://www.phind.com/*",
+        "https://openwebui.com/*",
+        "https://notebooklm.google.com/*",
+        "https://manus.im/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "web_accessible_resources": [
+    {
+      "resources": ["utils.js", "sites.js", "styles.css", "rewrite.js", "prompts.js", "providers/*.js"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

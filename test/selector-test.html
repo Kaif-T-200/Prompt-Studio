@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Prompt Improver — Selector Test</title>
+  <style> body { font: 14px system-ui, sans-serif; padding: 16px; } code { background: #f3f4f6; padding: 2px 4px; border-radius: 4px; } .pass { color: #16a34a; } .fail { color: #b91c1c; } </style>
+</head>
+<body>
+  <h2>Prompt Improver — Selector Test</h2>
+  <p>Open this page on a supported AI site. It reports the first matching input selector for the current host.</p>
+  <div id="report"></div>
+  <script type="module">
+    import { findSite } from "../sites.js";
+    const report = document.getElementById("report");
+    const host = location.hostname.replace(/^www\./, "");
+    const cfg = findSite(host);
+    if (!cfg) {
+      report.innerHTML = `<p class="fail">No config for <b>${host}</b>. Visit a supported site.</p>`;
+    } else {
+      const found = cfg.inputSelectors.find((sel) => document.querySelector(sel));
+      report.innerHTML = found
+        ? `<p class="pass">PASS — matched: <code>${found}</code></p>`
+        : `<p class="fail">FAIL — no input selector matched on this page.</p>`;
+      report.innerHTML += `<ul>${cfg.inputSelectors.map((s) => `<li><code>${s}</code></li>`).join("")}</ul>`;
+    }
+  </script>
+</body>
+</html>
