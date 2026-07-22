@@ -5,6 +5,7 @@ import { OpenAIProvider } from "./openai.js";
 import { AnthropicProvider } from "./anthropic.js";
 import { GeminiProvider } from "./gemini.js";
 import { OllamaProvider } from "./ollama.js";
+import { OpenCodeZenProvider } from "./opencodezen.js";
 
 const REGISTRY = {
   openrouter: OpenRouterProvider,
@@ -12,6 +13,7 @@ const REGISTRY = {
   anthropic: AnthropicProvider,
   gemini: GeminiProvider,
   ollama: OllamaProvider,
+  opencodezen: OpenCodeZenProvider,
 };
 
 /** @param {string} id @returns {Provider} */

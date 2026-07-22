@@ -16,14 +16,15 @@ function cacheKey(req) {
 export async function rewritePrompt(req) {
   const text = (req.prompt || "").trim();
   if (!text) throw new Error("ERR_EMPTY_PROMPT");
-  if (!req.apiKey) throw new Error("ERR_NO_API_KEY");
-  if (text.length > MAX_CHARS) throw new Error("ERR_INVALID_RESPONSE");
+
+  const provider = getProvider(req.provider);
+  if (provider.requiresApiKey && !req.apiKey) throw new Error("ERR_NO_API_KEY");
+  if (text.length > MAX_CHARS) throw new Error("ERR_PROMPT_TOO_LONG");
 
   const key = cacheKey({ provider: req.provider, model: req.model, style: req.style, prompt: text });
   const hit = cache.get(key);
   if (hit && hit.expires > Date.now()) return hit.text;
 
-  const provider = getProvider(req.provider);
   const improved = await provider.rewrite({
     apiKey: req.apiKey,
     model: req.model,
@@ -31,6 +32,7 @@ export async function rewritePrompt(req) {
     signal: req.signal,
     style: req.style,
     baseUrl: req.baseUrl,
+    maxTokens: req.maxTokens,
   });
 
   cache.set(key, { text: improved, expires: Date.now() + CACHE_TTL_MS });

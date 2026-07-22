@@ -61,3 +61,24 @@ test("rewritePrompt caches identical requests", async () => {
   await rewritePrompt(req);
   assert.equal(calls, 1); // second served from cache
 });
+
+test("rewritePrompt does not reject missing key for Ollama", async () => {
+  globalThis.fetch = async () => {
+    return {
+      ok: true,
+      status: 200,
+      json: async () => ({ message: { content: "ollama-improved" } }),
+    };
+  };
+  const out = await rewritePrompt({ model: "m", prompt: "draft", provider: "ollama" });
+  assert.equal(out, "ollama-improved");
+});
+
+test("rewritePrompt rejects prompt longer than 20000 chars with ERR_PROMPT_TOO_LONG", async () => {
+  const longPrompt = "a".repeat(20001);
+  await assert.rejects(
+    () => rewritePrompt({ apiKey: "k", model: "m", prompt: longPrompt, provider: "openrouter" }),
+    /ERR_PROMPT_TOO_LONG/
+  );
+});
+

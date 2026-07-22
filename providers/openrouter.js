@@ -7,6 +7,13 @@ export class OpenRouterProvider extends Provider {
   get label() { return "OpenRouter"; }
   get defaultModel() { return "openai/gpt-4o-mini"; }
   get baseUrl() { return "https://openrouter.ai/api/v1/chat/completions"; }
+  get apiBase() { return "https://openrouter.ai/api/v1"; }
+
+  _authHeaders(req) {
+    const h = { "Content-Type": "application/json" };
+    if (req?.apiKey) h.Authorization = `Bearer ${req.apiKey}`;
+    return h;
+  }
 
   async rewrite(req) {
     this._validate(req);
@@ -26,10 +33,10 @@ export class OpenRouterProvider extends Provider {
           { role: "user", content: req.prompt.trim() },
         ],
         temperature: 0.3,
-        max_tokens: 2048,
+        max_tokens: req.maxTokens || 1024,
       }),
     });
-    if (!res.ok) throw new Error(`ERR_NETWORK:${res.status}`);
+    if (!res.ok) throw await this._httpError(res);
     const data = await res.json().catch(() => { throw new Error("ERR_INVALID_RESPONSE"); });
     return this._parseChoices(data);
   }
